@@ -1,0 +1,6 @@
+{"role": "ultimatum_proposer", "model": "human", "seconds": 0.0}
+{"role": "ultimatum_proposer", "model": "gpt4", "seconds": 1.37}
+{"role": "ultimatum_proposer", "model": "turbo", "seconds": 1.19}
+{"role": "ultimatum_responder", "model": "human", "seconds": 0.0}
+{"role": "ultimatum_responder", "model": "gpt4", "seconds": 1.04}
+{"role": "ultimatum_responder", "model": "turbo", "seconds": 1.04}

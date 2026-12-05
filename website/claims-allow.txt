@@ -1,0 +1,9 @@
+# Structural numbers, not results
+# lower end of the 0 to 100 answer scale
+0
+# DOI prefix of the paper
+10.1073
+# arXiv identifier of the paper
+2312.00798
+# license version, CC BY 4.0
+4.0

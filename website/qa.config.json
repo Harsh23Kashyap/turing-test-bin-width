@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-108-bench"],
+  "steps": [
+    {"name": "pick responder at 100 bins", "actions": [{"click": "[data-role=responder]"}, {"click": "[data-bins='100']"}], "expect": [{"text": ["#result", "responder, 100 bins: win-minus-loss \\+39\\.14"]}]},
+    {"name": "compare with the paper setting", "actions": [{"select": ["#compare", "10"]}], "expect": [{"text": ["#evidence", "43\\.16"]}]},
+    {"name": "open validation disclosure", "actions": [{"click": "details:nth-of-type(2) summary"}], "expect": [{"visible": "details[open] li"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"before": [{"click": "[data-bins='100']"}, {"select": ["#compare", "10"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

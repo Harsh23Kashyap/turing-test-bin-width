@@ -1,0 +1,13 @@
+{
+ "run": "results/extension/run-2",
+ "rerun": "results/rerun/run-2",
+ "matched": true,
+ "eval_json_sha256": {
+  "original": "0bf274df2c3f7acc237da217b3e67b475410bdc3ac580202e3199e0eaf1964ef",
+  "rerun": "0bf274df2c3f7acc237da217b3e67b475410bdc3ac580202e3199e0eaf1964ef"
+ },
+ "command": "prt heavy -- env PYTHONDONTWRITEBYTECODE=1 TURING_UPSTREAM=<cache>/code/ChatGPT-Behavioral environment/.venv/bin/python -B scripts/run_extension_amend1.py results/rerun/run-2",
+ "exit_code": 0,
+ "ran_by": "session B orchestrator, 2026-12-02",
+ "note": "Clean rerun of the AMENDMENT-1 run; eval.json identical byte for byte."
+}

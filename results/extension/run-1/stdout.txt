@@ -1,0 +1,315 @@
+{
+ "bins": [
+  5,
+  10,
+  20,
+  50,
+  100
+ ],
+ "n_boot": 2000,
+ "seed": 20261202,
+ "margin_pts": 5.0,
+ "roles": {
+  "ultimatum_proposer": {
+   "n_human": 5993,
+   "models": {
+    "human": {
+     "n_candidate": 5993,
+     "by_bins": {
+      "5": {
+       "win": 30.27,
+       "tie": 39.45,
+       "loss": 30.27,
+       "win_minus_loss": 0.0,
+       "win_minus_loss_missing_excluded": 0.0
+      },
+      "10": {
+       "win": 39.71,
+       "tie": 20.58,
+       "loss": 39.71,
+       "win_minus_loss": -0.0,
+       "win_minus_loss_missing_excluded": -0.0
+      },
+      "20": {
+       "win": 42.6,
+       "tie": 14.8,
+       "loss": 42.6,
+       "win_minus_loss": 0.0,
+       "win_minus_loss_missing_excluded": 0.0
+      },
+      "50": {
+       "win": 43.68,
+       "tie": 12.65,
+       "loss": 43.68,
+       "win_minus_loss": 0.0,
+       "win_minus_loss_missing_excluded": 0.0
+      },
+      "100": {
+       "win": 44.6,
+       "tie": 10.81,
+       "loss": 44.6,
+       "win_minus_loss": -0.0,
+       "win_minus_loss_missing_excluded": -0.0
+      }
+     }
+    },
+    "gpt4": {
+     "n_candidate": 30,
+     "by_bins": {
+      "5": {
+       "win": 41.63,
+       "tie": 58.37,
+       "loss": 0.0,
+       "win_minus_loss": 41.63,
+       "win_minus_loss_missing_excluded": 41.63
+      },
+      "10": {
+       "win": 65.81,
+       "tie": 34.19,
+       "loss": 0.0,
+       "win_minus_loss": 65.81,
+       "win_minus_loss_missing_excluded": 65.81
+      },
+      "20": {
+       "win": 68.4,
+       "tie": 31.6,
+       "loss": 0.0,
+       "win_minus_loss": 68.4,
+       "win_minus_loss_missing_excluded": 68.4
+      },
+      "50": {
+       "win": 69.45,
+       "tie": 30.55,
+       "loss": 0.0,
+       "win_minus_loss": 69.45,
+       "win_minus_loss_missing_excluded": 69.45
+      },
+      "100": {
+       "win": 71.65,
+       "tie": 28.35,
+       "loss": -0.0,
+       "win_minus_loss": 71.65,
+       "win_minus_loss_missing_excluded": 71.65
+      }
+     },
+     "mechanism_check": {
+      "5": {
+       "win_direct": 41.63,
+       "tie_direct": 58.37,
+       "agrees": true
+      },
+      "10": {
+       "win_direct": 65.81,
+       "tie_direct": 34.19,
+       "agrees": true
+      },
+      "20": {
+       "win_direct": 68.4,
+       "tie_direct": 31.6,
+       "agrees": true
+      },
+      "50": {
+       "win_direct": 69.45,
+       "tie_direct": 30.55,
+       "agrees": true
+      },
+      "100": {
+       "win_direct": 71.65,
+       "tie_direct": 28.35,
+       "agrees": true
+      }
+     },
+     "diff_100_minus_10": 5.84,
+     "boot_ci95": [
+      5.27,
+      6.42
+     ],
+     "verdict": "bin-dependent"
+    },
+    "turbo": {
+     "n_candidate": 30,
+     "by_bins": {
+      "5": {
+       "win": 31.86,
+       "tie": 43.08,
+       "loss": 25.06,
+       "win_minus_loss": 6.8,
+       "win_minus_loss_missing_excluded": 6.8
+      },
+      "10": {
+       "win": 34.89,
+       "tie": 19.5,
+       "loss": 45.61,
+       "win_minus_loss": -10.72,
+       "win_minus_loss_missing_excluded": -10.72
+      },
+      "20": {
+       "win": 44.32,
+       "tie": 12.41,
+       "loss": 43.27,
+       "win_minus_loss": 1.04,
+       "win_minus_loss_missing_excluded": 1.04
+      },
+      "50": {
+       "win": 49.46,
+       "tie": 10.97,
+       "loss": 39.57,
+       "win_minus_loss": 9.88,
+       "win_minus_loss_missing_excluded": 9.88
+      },
+      "100": {
+       "win": 53.97,
+       "tie": 10.07,
+       "loss": 35.96,
+       "win_minus_loss": 18.01,
+       "win_minus_loss_missing_excluded": 18.01
+      }
+     },
+     "diff_100_minus_10": 28.73,
+     "boot_ci95": [
+      23.2,
+      33.03
+     ],
+     "verdict": "bin-dependent"
+    }
+   }
+  },
+  "ultimatum_responder": {
+   "n_human": 5993,
+   "models": {
+    "human": {
+     "n_candidate": 5993,
+     "by_bins": {
+      "5": {
+       "win": 32.78,
+       "tie": 34.44,
+       "loss": 32.78,
+       "win_minus_loss": 0.0,
+       "win_minus_loss_missing_excluded": 0.0
+      },
+      "10": {
+       "win": 41.01,
+       "tie": 17.97,
+       "loss": 41.01,
+       "win_minus_loss": -0.0,
+       "win_minus_loss_missing_excluded": -0.0
+      },
+      "20": {
+       "win": 43.86,
+       "tie": 12.28,
+       "loss": 43.86,
+       "win_minus_loss": 0.0,
+       "win_minus_loss_missing_excluded": 0.0
+      },
+      "50": {
+       "win": 44.81,
+       "tie": 10.38,
+       "loss": 44.81,
+       "win_minus_loss": -0.0,
+       "win_minus_loss_missing_excluded": -0.0
+      },
+      "100": {
+       "win": 45.74,
+       "tie": 8.51,
+       "loss": 45.74,
+       "win_minus_loss": -0.0,
+       "win_minus_loss_missing_excluded": -0.0
+      }
+     }
+    },
+    "gpt4": {
+     "n_candidate": 30,
+     "by_bins": {
+      "5": {
+       "win": 26.5,
+       "tie": 32.79,
+       "loss": 40.71,
+       "win_minus_loss": -14.21,
+       "win_minus_loss_missing_excluded": -14.21
+      },
+      "10": {
+       "win": 38.74,
+       "tie": 18.51,
+       "loss": 42.76,
+       "win_minus_loss": -4.02,
+       "win_minus_loss_missing_excluded": -4.02
+      },
+      "20": {
+       "win": 55.77,
+       "tie": 16.48,
+       "loss": 27.76,
+       "win_minus_loss": 28.01,
+       "win_minus_loss_missing_excluded": 28.01
+      },
+      "50": {
+       "win": 65.42,
+       "tie": 15.85,
+       "loss": 18.73,
+       "win_minus_loss": 46.69,
+       "win_minus_loss_missing_excluded": 46.69
+      },
+      "100": {
+       "win": 63.16,
+       "tie": 12.82,
+       "loss": 24.02,
+       "win_minus_loss": 39.14,
+       "win_minus_loss_missing_excluded": 39.14
+      }
+     },
+     "diff_100_minus_10": 43.16,
+     "boot_ci95": [
+      19.33,
+      59.48
+     ],
+     "verdict": "bin-dependent"
+    },
+    "turbo": {
+     "n_candidate": 30,
+     "by_bins": {
+      "5": {
+       "win": 23.31,
+       "tie": 24.2,
+       "loss": 52.49,
+       "win_minus_loss": -29.18,
+       "win_minus_loss_missing_excluded": -3.43
+      },
+      "10": {
+       "win": 23.82,
+       "tie": 12.62,
+       "loss": 63.56,
+       "win_minus_loss": -39.74,
+       "win_minus_loss_missing_excluded": -17.83
+      },
+      "20": {
+       "win": 35.13,
+       "tie": 9.56,
+       "loss": 55.31,
+       "win_minus_loss": -20.18,
+       "win_minus_loss_missing_excluded": 8.84
+      },
+      "50": {
+       "win": 36.47,
+       "tie": 8.58,
+       "loss": 54.95,
+       "win_minus_loss": -18.48,
+       "win_minus_loss_missing_excluded": 11.16
+      },
+      "100": {
+       "win": 40.48,
+       "tie": 7.86,
+       "loss": 51.66,
+       "win_minus_loss": -11.18,
+       "win_minus_loss_missing_excluded": 21.12
+      }
+     },
+     "diff_100_minus_10": 28.56,
+     "boot_ci95": [
+      12.73,
+      38.11
+     ],
+     "verdict": "bin-dependent"
+    }
+   }
+  }
+ }
+}

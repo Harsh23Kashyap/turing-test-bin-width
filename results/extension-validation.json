@@ -1,0 +1,313 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/run-1/eval.json": "1450a18b9c277b5a64357f46ef4b6dcc4b49ed66adb6fbe893fedff1d961c6e9",
+  "cache:ChatGPT-Behavioral/data/ultimatum_strategy.csv": "0e4fbc1b1b210d019c839d4e6a78a4458c3d56ef50f813639ba4b6a9af119b86",
+  "cache:ChatGPT-Behavioral/plot.ipynb": "ec1d7c423d0f8dbc312bf422258f344c6f0d634a025e898492db755ea7deaa1f"
+ },
+ "passed": false,
+ "n_checks": 38,
+ "n_checks_ok": 37,
+ "checks": [
+  {
+   "name": "sha256 data/ultimatum_strategy.csv",
+   "ok": true,
+   "detail": "0e4fbc1b1b210d019c839d4e6a78a4458c3d56ef50f813639ba4b6a9af119b86"
+  },
+  {
+   "name": "sha256 plot.ipynb",
+   "ok": true,
+   "detail": "ec1d7c423d0f8dbc312bf422258f344c6f0d634a025e898492db755ea7deaa1f"
+  },
+  {
+   "name": "bins, seed, n_boot, margin match PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "role split is exactly the evaluation cohort (no development role)",
+   "ok": true,
+   "detail": "['ultimatum_proposer', 'ultimatum_responder']"
+  },
+  {
+   "name": "ultimatum_proposer: n_human",
+   "ok": true,
+   "detail": "5993 vs 5993"
+  },
+  {
+   "name": "ultimatum_proposer/human: n_candidate",
+   "ok": true,
+   "detail": "5993 vs 5993"
+  },
+  {
+   "name": "ultimatum_proposer/human: 30 point values recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ultimatum_proposer/human: identities",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ultimatum_proposer/gpt4: n_candidate",
+   "ok": true,
+   "detail": "30 vs 30"
+  },
+  {
+   "name": "ultimatum_proposer/gpt4: 30 point values recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ultimatum_proposer/gpt4: identities",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ultimatum_proposer/gpt4: D recomputed",
+   "ok": true,
+   "detail": "5.84 vs 5.84"
+  },
+  {
+   "name": "ultimatum_proposer/gpt4: bootstrap bounds within 0.5 under seed 7",
+   "ok": true,
+   "detail": "[5.27, 6.42] vs [5.26, 6.44]"
+  },
+  {
+   "name": "ultimatum_proposer/gpt4: verdict follows the protocol rule on the reported interval",
+   "ok": true,
+   "detail": "bin-dependent"
+  },
+  {
+   "name": "ultimatum_proposer/gpt4: mechanism check (win = lighter-bin human share)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ultimatum_proposer/turbo: n_candidate",
+   "ok": true,
+   "detail": "30 vs 30"
+  },
+  {
+   "name": "ultimatum_proposer/turbo: 30 point values recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ultimatum_proposer/turbo: identities",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ultimatum_proposer/turbo: D recomputed",
+   "ok": true,
+   "detail": "28.73 vs 28.74"
+  },
+  {
+   "name": "ultimatum_proposer/turbo: bootstrap bounds within 0.5 under seed 7",
+   "ok": true,
+   "detail": "[23.2, 33.03] vs [23.18, 33.15]"
+  },
+  {
+   "name": "ultimatum_proposer/turbo: verdict follows the protocol rule on the reported interval",
+   "ok": true,
+   "detail": "bin-dependent"
+  },
+  {
+   "name": "ultimatum_responder: n_human",
+   "ok": true,
+   "detail": "5993 vs 5993"
+  },
+  {
+   "name": "ultimatum_responder/human: n_candidate",
+   "ok": true,
+   "detail": "5993 vs 5993"
+  },
+  {
+   "name": "ultimatum_responder/human: 30 point values recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ultimatum_responder/human: identities",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ultimatum_responder/gpt4: n_candidate",
+   "ok": true,
+   "detail": "30 vs 30"
+  },
+  {
+   "name": "ultimatum_responder/gpt4: 30 point values recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ultimatum_responder/gpt4: identities",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ultimatum_responder/gpt4: D recomputed",
+   "ok": true,
+   "detail": "43.16 vs 43.16"
+  },
+  {
+   "name": "ultimatum_responder/gpt4: bootstrap bounds within 0.5 under seed 7",
+   "ok": false,
+   "detail": "[19.33, 59.48] vs [18.96, 58.92]"
+  },
+  {
+   "name": "ultimatum_responder/gpt4: verdict follows the protocol rule on the reported interval",
+   "ok": true,
+   "detail": "bin-dependent"
+  },
+  {
+   "name": "ultimatum_responder/turbo: n_candidate",
+   "ok": true,
+   "detail": "30 vs 30"
+  },
+  {
+   "name": "ultimatum_responder/turbo: 30 point values recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ultimatum_responder/turbo: identities",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ultimatum_responder/turbo: D recomputed",
+   "ok": true,
+   "detail": "28.56 vs 28.56"
+  },
+  {
+   "name": "ultimatum_responder/turbo: bootstrap bounds within 0.5 under seed 7",
+   "ok": true,
+   "detail": "[12.73, 38.11] vs [12.34, 37.82]"
+  },
+  {
+   "name": "ultimatum_responder/turbo: verdict follows the protocol rule on the reported interval",
+   "ok": true,
+   "detail": "bin-dependent"
+  },
+  {
+   "name": "ChatGPT-3 responder missing answers = 8 of 30 (PROTOCOL.md)",
+   "ok": true,
+   "detail": "8"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap 10-bin and 100-bin records (ChatGPT-4 proposer)",
+   "rejected": true,
+   "failed_checks": [
+    "ultimatum_proposer/gpt4: 30 point values recomputed",
+    "ultimatum_proposer/gpt4: mechanism check (win = lighter-bin human share)",
+    "ultimatum_responder/gpt4: bootstrap bounds within 0.5 under seed 7"
+   ]
+  },
+  {
+   "name": "score change: ChatGPT-4 responder 100-bin win +1.0",
+   "rejected": true,
+   "failed_checks": [
+    "ultimatum_responder/gpt4: 30 point values recomputed",
+    "ultimatum_responder/gpt4: identities",
+    "ultimatum_responder/gpt4: bootstrap bounds within 0.5 under seed 7"
+   ]
+  },
+  {
+   "name": "score change: ChatGPT-4 responder D -0.5",
+   "rejected": true,
+   "failed_checks": [
+    "ultimatum_responder/gpt4: D recomputed",
+    "ultimatum_responder/gpt4: bootstrap bounds within 0.5 under seed 7"
+   ]
+  },
+  {
+   "name": "membership change: one human row dropped from the count",
+   "rejected": true,
+   "failed_checks": [
+    "ultimatum_proposer: n_human",
+    "ultimatum_responder/gpt4: bootstrap bounds within 0.5 under seed 7"
+   ]
+  },
+  {
+   "name": "membership change: development role added to the cohort",
+   "rejected": true,
+   "failed_checks": [
+    "role split is exactly the evaluation cohort (no development role)",
+    "ultimatum_responder/gpt4: bootstrap bounds within 0.5 under seed 7"
+   ]
+  },
+  {
+   "name": "membership change: ChatGPT-3 responder missing answers dropped",
+   "rejected": true,
+   "failed_checks": [
+    "ultimatum_responder/gpt4: bootstrap bounds within 0.5 under seed 7",
+    "ultimatum_responder/turbo: n_candidate"
+   ]
+  },
+  {
+   "name": "label flip: ChatGPT-4 proposer verdict bin-dependent to tie",
+   "rejected": true,
+   "failed_checks": [
+    "ultimatum_proposer/gpt4: verdict follows the protocol rule on the reported interval",
+    "ultimatum_responder/gpt4: bootstrap bounds within 0.5 under seed 7"
+   ]
+  },
+  {
+   "name": "label flip: ChatGPT-4 and ChatGPT-3 swapped",
+   "rejected": true,
+   "failed_checks": [
+    "ultimatum_proposer/gpt4: 30 point values recomputed",
+    "ultimatum_proposer/gpt4: D recomputed",
+    "ultimatum_proposer/gpt4: bootstrap bounds within 0.5 under seed 7"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "ultimatum_proposer": {
+    "D": 5.84,
+    "boot_ci95_seed7": [
+     5.26,
+     6.44
+    ],
+    "verdict": "bin-dependent"
+   },
+   "ultimatum_responder": {
+    "D": 43.16,
+    "boot_ci95_seed7": [
+     18.96,
+     58.92
+    ],
+    "verdict": "bin-dependent"
+   }
+  },
+  "secondary_chatgpt3": {
+   "ultimatum_proposer": {
+    "D": 28.74,
+    "boot_ci95_seed7": [
+     23.18,
+     33.15
+    ]
+   },
+   "ultimatum_responder": {
+    "D": 28.56,
+    "boot_ci95_seed7": [
+     12.34,
+     37.82
+    ]
+   }
+  },
+  "n_human": {
+   "ultimatum_proposer": 5993,
+   "ultimatum_responder": 5993
+  }
+ }
+}

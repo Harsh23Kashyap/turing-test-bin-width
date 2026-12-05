@@ -1,0 +1,55 @@
+{
+  "paper": {
+    "title": "A Turing Test: Are AI Chatbots Behaviorally Similar to Humans? (published in PNAS 2024 as: A Turing test of whether AI chatbots are behaviorally similar to humans)",
+    "version": "arXiv 2312.00798v2",
+    "url": "https://arxiv.org/pdf/2312.00798",
+    "pdf_sha256": "d550fa97ccec864aed9fe9b9af799bd999aa38103662e2b75a1c1a7dc798ec5f"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Methods and the Turing Test Design",
+    "3 Results: Personality Profiles of the AIs",
+    "3 Results: The Games and the Turing Test (with footnote 3)",
+    "3 Results: Comparisons of ChatGPTs' Behaviors to Humans' (opening, Fig. 3)",
+    "4 Discussion (including limitations)",
+    "SI A.2.2 Behavioral Economics Games (human data)"
+  ],
+  "pages_total": 42,
+  "pages_read": 12,
+  "pages_skimmed": 30,
+  "pages_read_list": [1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18, 26],
+  "figures_total": 14,
+  "figures_inspected": [
+    "Fig. 2 (rendered as an image at 260 dpi; every bar value transcribed)",
+    "Fig. 3 (caption and extracted text only)",
+    "Fig. 1 (caption only)"
+  ],
+  "tables_total": 3,
+  "code": {
+    "repo": "https://github.com/yutxie/ChatGPT-Behavioral",
+    "commit": "69ec5575efc373382de5bfc6e457667c2d0b3e60",
+    "license": "MIT",
+    "files_read": [
+      {"path": "plot.ipynb (cells 19 to 28: Fig. 2 Turing test; cells 30 to 34: Dictator human and model data)", "lines": 77},
+      {"path": "LICENSE", "lines": 21},
+      {"path": "File Description.pdf (file-to-figure map)", "lines": 0},
+      {"path": "data/dictator.csv (header and first rows)", "lines": 11}
+    ]
+  },
+  "excluded": [
+    {"path": "plot.ipynb cells outside 19 to 34", "reason": "Not on the Fig. 2 code path except the per-game data loaders, which the next stage reads when it runs each game"},
+    {"path": "run-openai.ipynb, run-revChatGPT.ipynb", "reason": "Collect new chatbot responses through paid or unofficial APIs; out of scope, released records are used"},
+    {"path": "extract.ipynb", "reason": "Uses the OpenAI API to extract actions; the model choices used by Fig. 2 are hard-coded in plot.ipynb"},
+    {"path": "mu-test.ipynb, plot-sankey.ipynb, human.ipynb", "reason": "Not on the Fig. 2 path"},
+    {"path": "Paper pages 10 to 16, 19 to 25, 27 to 42", "reason": "Skimmed: other results (altruism, framing, learning, payoff estimation), references and the rest of the SI; nothing is claimed from them"}
+  ],
+  "open_questions": [
+    "Public Goods, ChatGPT-3 row: plot.ipynb cell 26 calls simulate_Turing(df_PG_turbo, df_PG_turbo), comparing ChatGPT-3 with its own distribution instead of the human one. The Fig. 2(g) ChatGPT-3 row is nearly symmetric (19.7% vs 19.8%), which a self comparison would produce. Check by running both calls.",
+    "The text says 10,000 draws; the code default is n_draw=100000.",
+    "The asterisk on Fig. 2(f) Trust Banker is not explained in the pages read.",
+    "The Prisoner's Dilemma panel uses a closed-form product of cooperate and defect rates (cell 28), not the binned simulation.",
+    "The Average panel's weighting across the 8 roles is not stated in the pages read."
+  ]
+}

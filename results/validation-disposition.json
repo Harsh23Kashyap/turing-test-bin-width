@@ -1,0 +1,2 @@
+{"superseded": [{"record": "extension-validation.json", "superseded_by": "amendment-1-validation.json", "amendment": "AMENDMENT-1.md",
+  "reason": "First validation failed 1 of 38 checks: ChatGPT-4 responder bootstrap upper bound differed by 0.56 points across seeds at 2,000 pairs, above the 0.5-point tolerance. Run-2 with 20,000 pairs (same seed, code and cohort) passed 39 of 39 checks with 8 of 8 corruptions rejected and 164 of 164 point fields equal to run-1. The first record is kept unedited."}]}

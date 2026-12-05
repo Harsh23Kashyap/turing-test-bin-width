@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Bin comb: does the chatbot Turing test depend on bin width</title>
+  <meta name="description" content="An independent re-scoring of the released outputs behind a behavioral Turing test of AI chatbots, changing only the number of histogram bins.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark"><span class="mark" aria-hidden="true"></span>Bin comb</p>
+    <p class="masthead-meta">An independent study of a published behavioral Turing test</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded. The page needs <code>data.json</code> from the same folder; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app">
+      <section class="hero" aria-labelledby="question">
+        <div class="hero-text">
+          <h1 id="question">Does the chatbot Turing test score depend on how finely the human answers are binned?</h1>
+          <h2 class="setting">In the paper, at 10 bins</h2>
+          <p>Mei, Xie, Yuan and Jackson score each chatbot answer against a histogram of human answers cut into 10 equal bins. ChatGPT-4 is picked as more likely human more often than humans on average across the roles in their Fig. 2. Our replay of the released outputs at 10 bins matches Fig. 2 panels (c) and (d) within 0.31 points on 18 of 18 cells.</p>
+          <h2 class="setting">In our study, 100 bins against 10, 2 Ultimatum roles</h2>
+          <p>With 5,993 human rows and 30 ChatGPT-4 answers per role, the ChatGPT-4 proposer score rises by <span class="fig">+5.84</span> points (95% interval 5.26 to 6.44). The responder score flips sign, from <span class="fig">-4.02</span> at 10 bins to <span class="fig">+39.14</span> at 100, but its interval is about 20 points wide on each side, so we do not claim a size.</p>
+          <h2 class="setting">Control: human against human, every bin count</h2>
+          <p>Win equals loss, win-minus-loss 0.00 at 5 of 5 counts in both roles.</p>
+          <p class="actions"><a class="button primary" href="#bench">Open the bin bench</a></p>
+        </div>
+        <figure class="saved-card" aria-labelledby="saved-title">
+          <figcaption id="saved-title">Saved case: ChatGPT-4, Ultimatum proposer, 30 of 30 answers at 50</figcaption>
+          <div id="saved-combs"></div>
+        </figure>
+      </section>
+
+      <div class="halves">
+        <section class="half" aria-labelledby="paper-half">
+          <p class="kicker">The paper</p>
+          <h2 id="paper-half">What the paper measured, at its 10-bin setting</h2>
+          <p>In the games used here, a player gives one number on a 0 to 100 scale, such as the share to offer. The test draws one chatbot answer and one human answer, then looks up how common each answer's bin is among all human answers. The chatbot wins if its bin is more common, ties if the two bins are equally common, and loses otherwise. A human drawn against another human is the benchmark: wins and losses come out equal.</p>
+          <h3>Our reproduction at the paper's 10 bins</h3>
+          <ul>
+            <li>Ultimatum roles: 18 of 18 win, tie and loss cells within 0.31 points of Fig. 2 panels (c) and (d). Example, ChatGPT-4 responder: 38.74 / 18.51 / 42.76 here against 38.8 / 18.6 / 42.6 in the paper.</li>
+            <li>Dictator role, used for development: 9 of 9 cells within 1.0 point of Fig. 2.</li>
+            <li>Both are replays of the released outputs with the released notebook's scoring; no chatbot was called.</li>
+          </ul>
+        </section>
+        <section class="half" aria-labelledby="our-half">
+          <p class="kicker">Our study</p>
+          <h2 id="our-half">What changed at 100 bins against 10, Ultimatum proposer and responder</h2>
+          <p>We changed only the bin count and measured D, ChatGPT-4's win-minus-loss at 100 bins minus its win-minus-loss at 10 bins.</p>
+          <h3>Ultimatum proposer, ChatGPT-4</h3>
+          <p>D = +5.84 points, 95% bootstrap interval [5.26, 6.44] over 20,000 pairs. Win-minus-loss goes from 65.81 at 10 bins to 71.65 at 100. The interval clears the +5 margin by 0.26 points. All 30 of 30 answers are 50, so the score is the share of humans whose bin is lighter than the bin holding 50.</p>
+          <h3>Ultimatum responder, ChatGPT-4</h3>
+          <p>D = +43.16 points, interval [19.05, 59.00]. Win-minus-loss is -4.02 at 10 bins and +39.14 at 100, so the sign flips. The half-width of about 20 points misses the 5-point precision floor, so the size is inconclusive.</p>
+          <h3>ChatGPT-3 at 100 bins against 10, secondary</h3>
+          <p>Proposer D = +28.73 [23.28, 32.83]; responder D = +28.56 [12.13, 37.91]. The proposer flips from -10.72 at 10 bins to +18.01 at 100. ChatGPT-3 has 8 of 30 responder answers missing; at 10 bins its responder score is -39.74 with them scored as losses and -17.83 with them left out.</p>
+        </section>
+      </div>
+
+      <section id="bench" class="bench" aria-labelledby="bench-title" tabindex="-1">
+        <h2 id="bench-title">Bin bench: ChatGPT-4 at one bin count, Ultimatum roles</h2>
+        <p class="lede">Pick a role and a bin count. The evidence sheet shows the score from the amended run and the path to it; the export is a case card that <code>tools/check_export.py</code> checks against the same data.</p>
+        <div class="bench-grid">
+          <div class="bench-controls">
+            <fieldset>
+              <legend>Role</legend>
+              <div class="segmented" id="role-group"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Bin count</legend>
+              <div class="segmented" id="bins-group"></div>
+            </fieldset>
+            <div class="field">
+              <label for="compare">Compare with</label>
+              <select id="compare"></select>
+            </div>
+            <div class="play-row">
+              <button id="play" type="button" class="button">Step through bin counts</button>
+              <span id="playstate" class="muted" aria-live="polite">paused</span>
+            </div>
+            <button id="export" type="button" class="button primary">Download case card</button>
+          </div>
+          <div class="bench-sheet">
+            <p id="result" class="result" aria-live="polite"></p>
+            <div id="bench-comb"></div>
+            <dl id="evidence" class="pair-list evidence"></dl>
+          </div>
+        </div>
+        <figure class="chart" aria-labelledby="chart-title">
+          <figcaption id="chart-title">ChatGPT-4 win-minus-loss by bin count, Ultimatum roles, from the amended run</figcaption>
+          <div id="chart"></div>
+          <p class="legend muted">Solid line: proposer. Dashed line: responder. Hairline: human control, 0.00 at every count. The labelled rule marks the paper's 10 bins; the red ring marks the bin count you picked.</p>
+        </figure>
+      </section>
+
+      <section class="disclosures" aria-labelledby="more-title">
+        <h2 id="more-title">Methods, checks and limits</h2>
+        <details>
+          <summary>Method, as run</summary>
+          <p>We re-scored the released human CSV and the released chatbot answer lists with an exact computation of the notebook's win, tie and loss rule, at 5, 10, 20, 50 and 100 equal-width bins. 2 held-out Ultimatum roles, 5,993 human rows per role, 30 ChatGPT-4 answers per role. Intervals are 95% bootstrap intervals over 20,000 pairs. The protocol, code and lockfile were sealed before the run.</p>
+        </details>
+        <details>
+          <summary>Validation and reruns</summary>
+          <ul>
+            <li>The first validation failed 1 of 38 checks: the ChatGPT-4 responder upper bound was 58.92 under the validator's seed against 59.48 at 2,000 bootstrap pairs, a gap of 0.56 points above the 0.5-point tolerance.</li>
+            <li>After the amendment raised the bootstrap count to 20,000 pairs, the second validation passed 39 of 39 checks, rejected 8 of 8 planted corruptions, found 164 of 164 point fields equal to the first run, and the largest cross-seed bound gap was 0.16 points.</li>
+            <li>The same stage agent that ran the second validation wrote the 16-line wrapper (7 lines of code) that launched the amended run; the wrapper sets one constant and imports the sealed runner.</li>
+            <li>A clean rerun of the first run matched 197 of 197 fields exactly; the amended run has not been rerun.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <ul>
+            <li>2 of 8 Fig. 2 roles are tested. The other 5 roles, the Prisoner's Dilemma closed form and the ChatGPT-3 Public Goods self-comparison in notebook cell 26 are unrun.</li>
+            <li>30 chatbot answers per role per model, which is why the responder interval is wide.</li>
+            <li>The 10-bin setting is the paper's. We do not claim another bin count is the right one; at 100 bins both ChatGPT-4 roles score higher, so the change does not weaken the paper's conclusion about ChatGPT-4.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: Q. Mei, Y. Xie, W. Yuan, M. O. Jackson, "A Turing test of whether AI chatbots are behaviorally similar to humans", PNAS, <a href="https://doi.org/10.1073/pnas.2313925121">doi.org/10.1073/pnas.2313925121</a>; preprint <a href="https://arxiv.org/abs/2312.00798">arxiv.org/abs/2312.00798</a>.</li>
+            <li>Code and data: <a href="https://github.com/yutxie/ChatGPT-Behavioral">github.com/yutxie/ChatGPT-Behavioral</a> at commit 69ec557, MIT license.</li>
+            <li>Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer class="footer">
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "A Turing test of whether AI chatbots are behaviorally similar to humans" (Mei, Xie, Yuan and Jackson); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

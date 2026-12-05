@@ -1,0 +1,40 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- python3 -c <prt.integrity.run_with_receipt wrapper> running ./environment/.venv/bin/python ./scripts/run_extension.py ./results/extension/run-1",
+ "started": "2026-12-02T00:46:35+0530",
+ "finished": "2026-12-02T00:48:06+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/run-1/eval.json",
+  "results/extension/run-1/progress.jsonl",
+  "results/extension/run-1/receipt-run.json.gz",
+  "results/extension/run-1/stdout.txt",
+  "results/extension/run-1/stderr.txt"
+ ],
+ "receipts": 1,
+ "runner_seconds": 5.306,
+ "label": "actual local execution",
+ "primary": {
+  "metric": "ChatGPT-4 D = win_minus_loss(100 bins) - win_minus_loss(10 bins), points, 95% percentile bootstrap (2000, seed 20261202)",
+  "ultimatum_proposer": {
+   "D": 5.84,
+   "ci95": [
+    5.27,
+    6.42
+   ],
+   "verdict": "bin-dependent",
+   "ci_half_width": 0.58
+  },
+  "ultimatum_responder": {
+   "D": 43.16,
+   "ci95": [
+    19.33,
+    59.48
+   ],
+   "verdict": "bin-dependent",
+   "ci_half_width": 20.08,
+   "precision_floor_met": false
+  },
+  "overall": "H1 supported by the protocol rule (both roles bin-dependent); the responder interval half-width 20.08 misses the 5-point precision floor"
+ }
+}

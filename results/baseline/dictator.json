@@ -1,0 +1,51 @@
+{
+ "role": "dictator",
+ "n_human": 13232,
+ "seed": 0,
+ "n_draw": 100000,
+ "n_bin": 10,
+ "rows": {
+  "human": {
+   "replica_mc": [
+    39.61,
+    20.75,
+    39.64
+   ],
+   "exact": [
+    39.6,
+    20.81,
+    39.6
+   ],
+   "n_candidate": 13232,
+   "seconds": 1.1
+  },
+  "gpt4": {
+   "replica_mc": [
+    45.16,
+    20.87,
+    33.97
+   ],
+   "exact": [
+    45.34,
+    20.73,
+    33.93
+   ],
+   "n_candidate": 30,
+   "seconds": 1.15
+  },
+  "turbo": {
+   "replica_mc": [
+    14.28,
+    10.41,
+    75.31
+   ],
+   "exact": [
+    14.3,
+    10.35,
+    75.35
+   ],
+   "n_candidate": 29,
+   "seconds": 1.14
+  }
+ }
+}
