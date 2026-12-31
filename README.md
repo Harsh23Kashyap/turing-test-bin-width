@@ -1,5 +1,7 @@
 # Bin width and the behavioral Turing test score
 
+[Study website](https://harsh23kashyap.github.io/turing-test-bin-width/)
+
 This project re-scores the released outputs of Mei, Xie, Yuan and Jackson, "A Turing test of whether AI chatbots are behaviorally similar to humans" (PNAS 2024, arXiv 2312.00798v2, Fig. 2). The paper's test places a chatbot action and a human action on a histogram of human actions with 10 equal-width bins on [0, 100] and counts wins, ties and losses. We changed only the bin count. No chatbot was called; every number comes from the released human CSV and chatbot answer lists at github.com/yutxie/ChatGPT-Behavioral, commit 69ec5575efc373382de5bfc6e457667c2d0b3e60 (MIT).
 
 ## Question
