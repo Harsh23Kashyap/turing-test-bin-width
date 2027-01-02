@@ -32,14 +32,18 @@
     <div id="app">
       <section class="hero" aria-labelledby="question">
         <div class="hero-text">
-          <h1 id="question">Does the chatbot Turing test score depend on how finely the human answers are binned?</h1>
+          <h1 id="question">How much does bin width change the Turing test score?</h1>
+          <p>Changing from 10 to 100 bins raised ChatGPT-4’s proposer score by <strong>5.84 points</strong>. The responder score crossed zero, but the estimate was too imprecise to pin down the size of the shift.</p>
+          <p class="actions"><a class="button primary" href="#bench">Compare saved scores at different bin widths</a></p>
+          <details>
+            <summary>See the score definition, intervals and human control</summary>
           <h2 class="setting">In the paper, at 10 bins</h2>
           <p>Mei, Xie, Yuan and Jackson score each chatbot answer against a histogram of human answers cut into 10 equal bins. ChatGPT-4 is picked as more likely human more often than humans on average across the roles in their Fig. 2. Our replay of the released outputs at 10 bins matches Fig. 2 panels (c) and (d) within 0.31 points on 18 of 18 cells.</p>
           <h2 class="setting">In our study, 100 bins against 10, 2 Ultimatum roles</h2>
           <p>With 5,993 human rows and 30 ChatGPT-4 answers per role, the ChatGPT-4 proposer score rises by <span class="fig">+5.84</span> points (95% interval 5.26 to 6.44). The responder score flips sign, from <span class="fig">-4.02</span> at 10 bins to <span class="fig">+39.14</span> at 100, but its interval is about 20 points wide on each side, so we do not claim a size.</p>
           <h2 class="setting">Control: human against human, every bin count</h2>
           <p>Win equals loss, win-minus-loss 0.00 at 5 of 5 counts in both roles.</p>
-          <p class="actions"><a class="button primary" href="#bench">Open the bin bench</a></p>
+          </details>
         </div>
         <figure class="saved-card" aria-labelledby="saved-title">
           <figcaption id="saved-title">Saved case: ChatGPT-4, Ultimatum proposer, 30 of 30 answers at 50</figcaption>
